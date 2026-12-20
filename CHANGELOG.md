@@ -16,6 +16,8 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
+## [2.0.0]
+
 -   _Added_: **Priority Nav Menu** block (`priority-plus-navigation/priority-nav-menu`) that renders a classic WordPress nav menu (a theme menu location or a specific menu from Appearance > Menus) with Priority Plus overflow. It reuses the plugin's More button and dropdown markup, CSS classes and theme.json tokens, and is built on the Interactivity API
 -   _Added_: Shared `_more-dropdown.scss` mixins so the core/navigation variation and the new block use one set of More button and dropdown styles (compiled variation CSS is unchanged)
 -   _Changed_: Minimum WordPress version raised from 6.0 to 6.5 (required for script modules and the Interactivity API)
