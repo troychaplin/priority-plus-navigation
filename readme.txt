@@ -10,7 +10,7 @@ Stable tag:        2.0.0
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
-Keeps your navigation on one line. Items that don't fit move into a "More" dropdown as the screen narrows. Works with the core Navigation block and with classic menus.
+Keeps navigation on one line by moving items that don't fit into a "More" dropdown. Works with the Navigation block and classic menus.
 
 == Description ==
 
