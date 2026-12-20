@@ -4,7 +4,11 @@
  * Internal dependencies
  */
 import { config } from '../config.js';
-import { isMeasurable, isInHamburgerMode } from '../utils/dom-utils.js';
+import {
+	getNavItems,
+	isMeasurable,
+	isInHamburgerMode,
+} from '../utils/dom-utils.js';
 import { setupEventListeners } from '../events/event-handlers.js';
 import {
 	createMoreButton,
@@ -79,7 +83,7 @@ class PriorityNav {
 		this.dropdown = dropdown;
 
 		// Initialize state
-		this.items = Array.from(this.list.children);
+		this.items = getNavItems(this.list);
 		this.itemWidths = [];
 		this.isOpen = false;
 		this.isCalculating = false;

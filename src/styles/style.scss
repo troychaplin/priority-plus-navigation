@@ -24,10 +24,19 @@
 		flex-shrink: 1;
 		min-width: 0;
 
-		> .wp-block-navigation-item {
+		// Direct children, plus pages rendered by a Page List block.
+		> .wp-block-navigation-item,
+		> .wp-block-page-list > .wp-block-navigation-item {
 			white-space: nowrap;
 			flex-shrink: 0;
 		}
+	}
+
+	// The Page List block wraps its pages in a flex-wrap <ul>. Let the pages
+	// participate directly in the container's nowrap flex row (and its gap) so
+	// they can't wrap, and so each one can overflow into the More dropdown.
+	.wp-block-navigation__container > .wp-block-page-list {
+		display: contents;
 	}
 
 	.priority-plus-navigation-more {

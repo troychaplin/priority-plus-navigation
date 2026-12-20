@@ -3,6 +3,26 @@
  */
 
 /**
+ * Collect the top-level navigation items of a list container.
+ *
+ * The Page List block renders a single `<ul class="wp-block-page-list">` as a
+ * direct child of the navigation container instead of one `<li>` per page.
+ * Treating that wrapper as one item would squeeze every page into a single
+ * wrapping block and prevent pages from moving to the More dropdown one at a
+ * time, so its pages are flattened into the item list.
+ *
+ * @param {HTMLElement} list - Navigation list container
+ * @return {Array<HTMLElement>} Navigation items, in document order
+ */
+export function getNavItems(list) {
+	return Array.from(list.children).flatMap((child) =>
+		child.classList.contains('wp-block-page-list')
+			? Array.from(child.children)
+			: [child]
+	);
+}
+
+/**
  * Check if an element is visible and has dimensions
  * @param {HTMLElement} element - Element to check
  * @return {boolean} True if element is visible

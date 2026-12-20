@@ -306,26 +306,39 @@
 	}
 }
 
-// Editor wrapper: flex container that clips nav items and shows the fake More button
+// Editor wrapper around the nav block. It only exists so the controls can find
+// the nav element, so it must not take part in layout: the nav stays a direct
+// flex item of its parent, exactly like on the frontend. The fake More button is portalled *into* the nav (see more-button-preview.js),
+// so the nav's own justification (left / center / right / space-between) moves
+// the items and the More button together, and the button inherits the nav's
+// typography.
 .priority-plus-navigation-editor-wrapper {
-	display: flex;
-	flex-wrap: nowrap;
-	align-items: center;
-	width: 100%;
+	display: contents;
 
-	// Let the nav block fill available space but allow it to shrink
-	> .block-editor-block-list__block,
-	> [data-block] {
-		flex: 1;
+	// Fill the space the parent offers (but allow shrinking) so the justification
+	// controls have room to work with and overflow is clipped by the container.
+	> .wp-block-navigation {
+		flex: 1 1 0;
+		flex-wrap: nowrap !important;
 		min-width: 0;
-		overflow: hidden;
 	}
 
-	// Override right/center justification so items flow left-to-right
-	// and overflow clips on the right side (where the More button lives)
+	// The container hugs its items so the nav's justification positions
+	// [items + More button] as one group. Overflow is clipped on the right,
+	// leaving the More button visible.
 	.wp-block-navigation__container {
+		flex: 0 1 auto !important;
 		flex-wrap: nowrap !important;
+		min-width: 0;
+		overflow: hidden;
 		justify-content: flex-start !important;
+
+		// Page List renders its own flex list inside the container; keep its items
+		// start-aligned so the first items are never the ones that get clipped.
+		.wp-block-page-list {
+			flex-wrap: nowrap !important;
+			justify-content: flex-start !important;
+		}
 	}
 
 	.wp-block-navigation-item {
@@ -333,11 +346,14 @@
 		white-space: nowrap;
 	}
 
-	// Fake More button - inherits nav typography via computed styles
+	// Fake More button. Typography is inherited from the nav, and spacing from
+	// the items comes from the nav's own `gap`, matching the frontend.
 	.priority-plus-navigation-editor-more-button {
 		flex-shrink: 0;
-		// Match the gap used between nav items
-		margin-left: 0.75em;
+
+		// The portal can mount before the nav's inner blocks render, so don't rely
+		// on DOM order: always lay the button out after the items.
+		order: 1;
 	}
 }
 
@@ -349,5 +365,15 @@
 		pointer-events: none;
 		text-decoration: line-through;
 		cursor: not-allowed;
+	}
+}
+
+// Info notice shown in the Settings tab. Bare InspectorControls children get no
+// panel padding, so match the 16px used by core's inspector panels.
+.priority-plus-navigation-inspector-notice {
+	padding: 0 16px 16px;
+
+	.components-notice {
+		margin: 0;
 	}
 }
