@@ -11,6 +11,8 @@ The Priority Plus Navigation plugin provides two ways to customize styling:
 
 Block-level customizations always take priority over theme.json defaults.
 
+The **Priority Nav Menu** block shares the dropdown's CSS classes and theme.json tokens (`settings.custom.priority-plus-navigation.dropdown.*`), so one theme.json configuration styles both the Navigation variation and the Priority Nav Menu block. The Priority Nav Menu block does not have the dropdown customizer or More button color controls yet; it supports the standard color, typography and spacing block supports plus left/center/right/space-between justification.
+
 ## Using Block Inspector Controls
 
 The easiest way to customize your navigation is through the block inspector sidebar.

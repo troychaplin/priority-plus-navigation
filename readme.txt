@@ -3,6 +3,8 @@
 
 Contributors:      areziaal
 Tags:              block, navigation, responsive, priority-plus
+Requires at least: 6.5
+Requires PHP:      7.4
 Tested up to:      7.0
 Stable tag:        1.1.0
 License:           GPLv2 or later
@@ -23,6 +25,11 @@ Key Features:
 * **Seamless Integration**: Works beautifully with WordPress themes
 * **Performance Optimized**: Uses ResizeObserver for efficient layout calculations
 * **Accessible**: Keyboard navigation and screen reader friendly
+
+= Two ways to use it =
+
+* **Navigation block variation**: select the "Priority Plus" style on the core Navigation block (block-based menus).
+* **Priority Nav Menu block**: a standalone block for classic menus. Pick a menu location or a specific menu from Appearance > Menus. Requires WordPress 6.5 or later.
 
 Perfect for sites with many navigation items that need to work across all device sizes without compromising usability.
 
@@ -54,6 +61,10 @@ Priority Plus Navigation intelligently integrates with WordPress core navigation
 * **Never**: Priority Plus is always active across all screen sizes
 * **Mobile**: Priority Plus works on desktop and automatically disables when the hamburger menu activates
 * **Always**: Not compatible - selecting it in the editor switches the overlay back to "Mobile" (with an explanatory notice), and Priority Plus is disabled on the frontend if the attribute is ever set to "Always"
+
+= Does it work with classic menus (Appearance > Menus)? =
+
+Yes. Add the "Priority Nav Menu" block, then choose a menu location or a specific menu in the block settings. It supports up to three menu levels, left/center/right justification, and the same dropdown styling tokens as the Navigation variation. Menu locations only appear if your theme registers them; otherwise, choose a menu directly.
 
 = Is it accessible? =
 

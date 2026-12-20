@@ -77,8 +77,11 @@ class ComposerStaticInitf9d04d7e736903c2a373df2ce066c133
         'PriorityPlusNavigation\\Block_Renderer' => __DIR__ . '/../..' . '/classes/class-block-renderer.php',
         'PriorityPlusNavigation\\CSS_Converter' => __DIR__ . '/../..' . '/classes/class-css-converter.php',
         'PriorityPlusNavigation\\Enqueues' => __DIR__ . '/../..' . '/classes/class-enqueues.php',
+        'PriorityPlusNavigation\\Menu_Block' => __DIR__ . '/../..' . '/classes/class-menu-block.php',
+        'PriorityPlusNavigation\\Menu_Renderer' => __DIR__ . '/../..' . '/classes/class-menu-renderer.php',
         'PriorityPlusNavigation\\Plugin_Module' => __DIR__ . '/../..' . '/classes/class-plugin-module.php',
         'PriorityPlusNavigation\\Plugin_Paths' => __DIR__ . '/../..' . '/classes/class-plugin-paths.php',
+        'PriorityPlusNavigation\\Priority_Menu_Walker' => __DIR__ . '/../..' . '/classes/class-priority-menu-walker.php',
     );
 
     public static function getInitializer(ClassLoader $loader)

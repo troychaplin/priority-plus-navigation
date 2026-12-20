@@ -1,0 +1,243 @@
+// Priority Nav Menu block: row, submenu and overflow layout.
+// The More button and its dropdown come from the shared mixins, so they use
+// the same theme.json tokens and CSS custom properties as the core/navigation
+// variation. Everything else here lays out the classic menu itself.
+
+@use "../../styles/variables";
+@use "../../styles/more-dropdown";
+
+$root: ".wp-block-priority-plus-navigation-priority-nav-menu";
+$row: ".priority-plus-navigation-menu";
+
+// Low-specificity default so a theme's layout gap (or the block's own Block
+// spacing control) always wins. The lists inherit it, so one value drives the
+// gap between items and between the menu and the More button.
+:where(#{$root}) {
+	gap: 1.5rem;
+}
+
+#{$root} {
+	@include variables.more-button-vars;
+	@include variables.dropdown-aliases;
+
+	display: flex;
+	flex-wrap: nowrap !important;
+	align-items: center;
+	position: relative;
+	min-width: 0;
+	max-width: 100%;
+
+	// Overflowed items, closed submenus and the closed dropdown are toggled with
+	// the `hidden` attribute, so it must beat any display rule below.
+	[hidden] {
+		display: none;
+	}
+
+	// --- Lists ---
+	#{$row}__list {
+		display: flex;
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: inherit;
+		min-width: 0;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		// Hidden copy used only to measure item widths.
+		&--measure {
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: max-content;
+			height: 0;
+			overflow: hidden;
+			visibility: hidden;
+			pointer-events: none;
+		}
+
+		// Editor preview: clip to the block instead of overflowing.
+		&--preview {
+			overflow: hidden;
+		}
+	}
+
+	// Editor preview wrapper: core only applies layout classes to inner-block
+	// containers, so this wrapper is the flex row and the block's justification
+	// is applied to it inline (see edit.js).
+	#{$row}__preview {
+		display: flex;
+		flex: 1 1 auto;
+		flex-wrap: nowrap;
+		align-items: center;
+		gap: inherit;
+		min-width: 0;
+	}
+
+	// --- Top-level items ---
+	#{$row}__item {
+		position: relative;
+		flex-shrink: 0;
+		margin: 0;
+		padding: 0;
+		white-space: nowrap;
+	}
+
+	#{$row}__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-decoration: none;
+		text-transform: inherit;
+		text-align: left;
+		cursor: pointer;
+
+		&:hover,
+		&:focus-visible {
+			text-decoration: underline;
+		}
+	}
+
+	#{$row}__item[class*="current-menu"] > #{$row}__link,
+	#{$row}__item.current_page_item > #{$row}__link {
+		text-decoration: underline;
+	}
+
+	// Chevron for items with a submenu.
+	#{$row}__arrow {
+		display: inline-block;
+		flex-shrink: 0;
+		width: 0.45em;
+		height: 0.45em;
+		margin-top: -0.2em;
+		border: solid currentcolor;
+		border-width: 0 1.5px 1.5px 0;
+		transform: rotate(45deg);
+		transition: transform 0.2s ease;
+
+		&.is-open {
+			margin-top: 0.1em;
+			transform: rotate(225deg);
+		}
+	}
+
+	// --- Submenu panel (visible row) ---
+	#{$row}__submenu {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		z-index: 1000;
+		min-width: 200px;
+		margin: 0;
+		padding: 0;
+		overflow: hidden;
+		list-style: none;
+		white-space: normal;
+		background: var(--ppn-dropdown-bg);
+		border: var(--ppn-dropdown-border-width) var(--ppn-dropdown-border-style) var(--ppn-dropdown-border-color);
+		border-radius: var(--ppn-dropdown-radius);
+		box-shadow: var(--ppn-dropdown-shadow);
+
+		// Nested levels expand inline inside the panel.
+		&--nested {
+			position: static;
+			min-width: 0;
+			border: 0;
+			border-radius: 0;
+			box-shadow: none;
+			background: var(--ppn-dropdown-sub-bg);
+		}
+
+		> li:not(:first-child) {
+			border-top-color: var(--ppn-dropdown-sep-color);
+			border-top-width: var(--ppn-dropdown-sep-width);
+			border-top-style: var(--ppn-dropdown-sep-style);
+		}
+	}
+
+	#{$row}__submenu-item {
+		margin: 0;
+		padding: 0;
+	}
+
+	#{$row}__submenu-row {
+		display: flex;
+		align-items: stretch;
+		justify-content: space-between;
+	}
+
+	#{$row}__submenu-link {
+		display: block;
+		flex: 1;
+		padding: var(--ppn-dropdown-item-spacing);
+		color: var(--ppn-dropdown-item-color);
+		text-decoration: none;
+		transition: background 0.2s ease, color 0.2s ease;
+
+		&:hover,
+		&:focus-visible {
+			background: var(--ppn-dropdown-item-hover-bg);
+			color: var(--ppn-dropdown-item-hover-color);
+		}
+	}
+
+	#{$row}__submenu-expand {
+		display: inline-flex;
+		align-items: center;
+		flex-shrink: 0;
+		padding: var(--ppn-dropdown-item-spacing);
+		border: 0;
+		background: transparent;
+		color: var(--ppn-dropdown-item-color);
+		cursor: pointer;
+		transition: background 0.2s ease, color 0.2s ease;
+
+		&:hover,
+		&:focus-visible {
+			background: var(--ppn-dropdown-item-hover-bg);
+			color: var(--ppn-dropdown-item-hover-color);
+		}
+	}
+
+	#{$row}__submenu--nested #{$row}__submenu-link {
+		padding-left: calc(1rem + var(--ppn-dropdown-indent));
+		color: var(--ppn-dropdown-sub-color);
+
+		&:hover,
+		&:focus-visible {
+			background: var(--ppn-dropdown-sub-hover-bg);
+			color: var(--ppn-dropdown-sub-hover-color);
+		}
+	}
+
+	// --- More button ---
+	.priority-plus-navigation-more {
+		flex-shrink: 0;
+
+		// While nothing overflows the button is kept for measuring only.
+		&.is-ghost {
+			position: absolute;
+			visibility: hidden;
+			pointer-events: none;
+		}
+	}
+
+	@include more-dropdown.more-button;
+	@include more-dropdown.dropdown;
+
+	// Full-width dropdown on small screens.
+	@media (max-width: 600px) {
+		.priority-plus-navigation-dropdown {
+			left: 0;
+			right: 0;
+			min-width: 0;
+		}
+	}
+}

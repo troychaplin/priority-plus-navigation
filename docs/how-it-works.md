@@ -255,6 +255,17 @@ Items with submenus become accordions in the dropdown:
    - Separate arrow button for submenu toggle
    - Better for touch devices
 
+## The Priority Nav Menu Block
+
+The standalone Priority Nav Menu block (for classic menus) uses the same pattern with a different mechanism. Instead of moving DOM nodes, the server renders the menu three times (a hidden measure copy, the visible row, and the overflow dropdown), and the client only decides **how many** top-level items fit:
+
+1. `callbacks.init` observes the block with a `ResizeObserver`.
+2. It reads the right edge of each top-level item in the hidden measure list and compares it to the available width (block width minus the More button and gap).
+3. It writes the result to `visibleCount` in the Interactivity context.
+4. Items at index `>= visibleCount` are hidden in the row and shown in the dropdown through directive bindings.
+
+At `600px` and below, with "Collapse all items on mobile" enabled, `visibleCount` is set to `0` so every item lives in the dropdown. Because no nodes are created or moved, focus is never lost and the server markup always matches the client state. See [architecture.md](architecture.md#priority-nav-menu-block) for the file layout.
+
 ## Performance
 
 ### Optimization Techniques
