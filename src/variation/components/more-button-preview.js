@@ -3,7 +3,7 @@
  */
 import { __ } from '@wordpress/i18n';
 import { useDispatch } from '@wordpress/data';
-import { useEffect, useRef, useState } from '@wordpress/element';
+import { createPortal, useEffect, useState } from '@wordpress/element';
 import { store as blockEditorStore } from '@wordpress/block-editor';
 
 /**
@@ -99,8 +99,14 @@ function getBorderRadiusStyle(borderRadius) {
 
 /**
  * A fake "More" button rendered in the editor to visually represent
- * the Priority Plus pattern. Reads computed styles from the actual
- * nav items so the button matches their typography exactly.
+ * the Priority Plus pattern.
+ *
+ * The button is portalled into the navigation block's own `<nav>` element
+ * (just like the real button on the frontend) so that it:
+ * - inherits the nav's typography (font size, family, weight, style),
+ * - follows the nav's justification (left, center, right, space between),
+ * - stays inside the nav's bounds instead of sitting beside the block.
+ *
  * @param {Object} root0            - Component props
  * @param {Object} root0.attributes - Block attributes
  * @param {Object} root0.wrapperRef - Ref to the editor wrapper element
@@ -116,46 +122,31 @@ export const MoreButtonPreview = ({ attributes, wrapperRef, clientId }) => {
 		priorityPlusToggleBorderRadius,
 	} = attributes;
 
-	const buttonRef = useRef(null);
-	const [navFont, setNavFont] = useState({});
+	const [navElement, setNavElement] = useState(null);
 	const { selectBlock } = useDispatch(blockEditorStore);
 
-	// Read computed font styles from an actual nav item
+	// Locate the rendered <nav> so the button can be portalled into it. The nav
+	// may not exist on first render (e.g. while the menu is loading, the block
+	// renders a placeholder), so watch the wrapper's direct children.
 	useEffect(() => {
-		if (!wrapperRef?.current) {
+		const wrapper = wrapperRef?.current;
+		if (!wrapper) {
 			return;
 		}
 
-		const readNavFont = () => {
-			const navItem = wrapperRef.current.querySelector(
-				'.wp-block-navigation-item__content'
+		const findNav = () => {
+			setNavElement(
+				wrapper.querySelector(':scope > nav.wp-block-navigation') ||
+					null
 			);
-			if (!navItem) {
-				return;
-			}
-
-			const computed = window.getComputedStyle(navItem);
-			setNavFont({
-				fontSize: computed.fontSize,
-				fontFamily: computed.fontFamily,
-				fontWeight: computed.fontWeight,
-				fontStyle: computed.fontStyle,
-				lineHeight: computed.lineHeight,
-			});
 		};
 
-		// Read once and again after a short delay for editor paint
-		readNavFont();
-		const timer = setTimeout(readNavFont, 200);
-		return () => clearTimeout(timer);
-	}, [
-		wrapperRef,
-		attributes.fontSize,
-		attributes.fontFamily,
-		attributes.style?.typography?.fontSize,
-		attributes.style?.typography?.fontWeight,
-		attributes.style?.typography?.fontStyle,
-	]);
+		findNav();
+
+		const observer = new window.MutationObserver(findNav);
+		observer.observe(wrapper, { childList: true });
+		return () => observer.disconnect();
+	}, [wrapperRef]);
 
 	const borderStyles = getBorderStyles(priorityPlusToggleBorder);
 	const borderRadiusStyle = getBorderRadiusStyle(
@@ -180,16 +171,16 @@ export const MoreButtonPreview = ({ attributes, wrapperRef, clientId }) => {
 			convertPresetValue(priorityPlusTogglePadding?.bottom) || undefined,
 		paddingLeft:
 			convertPresetValue(priorityPlusTogglePadding?.left) || undefined,
-		fontSize: navFont.fontSize || 'inherit',
-		fontFamily: navFont.fontFamily || 'inherit',
-		fontWeight: navFont.fontWeight || 'inherit',
-		fontStyle: navFont.fontStyle || 'inherit',
-		lineHeight: navFont.lineHeight || 'inherit',
+		// Typography is inherited from the parent nav element.
+		font: 'inherit',
 	};
 
-	return (
+	if (!navElement) {
+		return null;
+	}
+
+	return createPortal(
 		<span
-			ref={buttonRef}
 			className="priority-plus-navigation-editor-more-button"
 			style={buttonStyle}
 			aria-hidden="true"
@@ -226,6 +217,7 @@ export const MoreButtonPreview = ({ attributes, wrapperRef, clientId }) => {
 					<path d="M17.5 11.6L12 16l-5.5-4.4.9-1.2L12 13.5l4.5-3.1.9 1.2z" />
 				</svg>
 			</span>
-		</span>
+		</span>,
+		navElement
 	);
 };

@@ -23,6 +23,7 @@ Prefix the change with one of these keywords:
 -   _Changed_: Replaced regex-based HTML attribute injection in `Block_Renderer` with `WP_HTML_Tag_Processor`, aligning with core's own render-block pattern
 -   _Changed_: Frontend assets now register early on `wp_enqueue_scripts` and enqueue at render time, so scripts and styles only load on pages that contain a Priority+ navigation block
 -   _Changed_: Updated FAQ entry for the "Always" overlay option to reflect the new normalize-to-mobile behaviour
+-   _Fixed_: Editor "More" button preview now renders inside the navigation block, so it inherits the nav's typography and follows the left / center / right / space-between justification together with the menu items; the editor no longer forces items to `flex-start`
 -   _Removed_: `addDisableAlwaysOption` HOC that manipulated the DOM to disable the "Always" overlay button; selecting "Always" now normalizes back to "Mobile" via an effect, with an explanatory inspector notice
 
 
