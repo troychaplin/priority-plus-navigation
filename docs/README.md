@@ -18,6 +18,7 @@ There is a side-by-side comparison in the [main README](../README.md#which-block
 | Add the Priority Plus behavior to a Navigation block | [navigation-variation.md](navigation-variation.md) |
 | Show a classic WordPress menu with overflow | [priority-nav-menu-block.md](priority-nav-menu-block.md) |
 | Put the menu in my hybrid theme's header | [Hybrid theme walkthrough](priority-nav-menu-block.md#hybrid-theme-walkthrough) |
+| Use the Navigation block variation in a hybrid theme | [Using it in a hybrid or classic theme](navigation-variation.md#using-it-in-a-hybrid-or-classic-theme) |
 | Change the More button label or turn off mobile collapse | The **Configure it** section of either guide |
 | Change colors, borders, shadows or spacing | [styling.md](styling.md) |
 | Style the dropdown for my whole site | [styling.md: theme.json](styling.md#using-themejson) |

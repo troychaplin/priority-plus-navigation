@@ -98,7 +98,7 @@ The More button and dropdown have no inspector controls in this block yet. Style
 
 ## Hybrid theme walkthrough
 
-A hybrid theme uses PHP template files (`header.php`, `index.php`) but still benefits from blocks. Here is the minimum to put the menu in your header.
+A hybrid theme uses PHP template files (`header.php`, `index.php`) but still benefits from blocks. Here is the minimum to put the menu in your header. (If you would rather use the core Navigation block in a hybrid theme, see [the variation's hybrid section](navigation-variation.md#using-it-in-a-hybrid-or-classic-theme).)
 
 **1. Register a menu location** in `functions.php`:
 

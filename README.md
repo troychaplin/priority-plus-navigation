@@ -20,7 +20,7 @@ The plugin gives you **two ways** to add the same Priority Plus behavior. Pick b
 
 Both blocks can be used on the same site, and both share the same dropdown look, so one `theme.json` configuration styles them together.
 
-**Quick answer:** block theme with the Navigation block? Use the variation. Classic menus or a hybrid theme? Use Priority Nav Menu.
+**Quick answer:** block theme with the Navigation block? Use the variation. Classic menus or a hybrid theme? Use Priority Nav Menu. (A hybrid theme can also use the variation if you want core's Navigation block; see [the hybrid section](docs/navigation-variation.md#using-it-in-a-hybrid-or-classic-theme).)
 
 ## Requirements
 
@@ -43,7 +43,7 @@ Building from source? See [Development](#development).
 3. Build your menu as usual. Overflow items move into the More dropdown automatically.
 4. To turn it off, choose the standard **Navigation** variation again.
 
-Full guide: [docs/navigation-variation.md](docs/navigation-variation.md)
+Full guide: [docs/navigation-variation.md](docs/navigation-variation.md). Using it from PHP in a hybrid theme? See [Using it in a hybrid or classic theme](docs/navigation-variation.md#using-it-in-a-hybrid-or-classic-theme).
 
 ### Priority Nav Menu (classic menus)
 
@@ -104,6 +104,7 @@ Modern browsers (Chrome, Firefox, Safari, Edge) that support `ResizeObserver`. I
 
 ## Known limitations
 
+- Rendering the variation from PHP requires the `is-style-priority-plus-navigation` class name. Extra blocks placed *inside* the Navigation block are not measured and can overlap items; keep them beside it.
 - Priority Plus Navigation (variation) is not compatible with the core Navigation "Always" overlay setting. Selecting it switches the overlay back to "Mobile".
 - With "Open submenus on click" on, use unique navigation content in each variation block on a page to avoid ID conflicts.
 - Priority Nav Menu supports up to three menu levels, and a menu with no items renders nothing on the frontend.

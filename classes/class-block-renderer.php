@@ -87,6 +87,10 @@ class Block_Renderer extends Plugin_Module {
 	/**
 	 * Check if Priority Plus Navigation is enabled for this block.
 	 *
+	 * Enabled when the block has the `is-style-priority-plus-navigation` class
+	 * (set by the block variation, or passed explicitly when rendering from PHP)
+	 * and the overlay menu is not set to "always".
+	 *
 	 * @param array $block The full block array.
 	 * @return bool True if Priority+ is enabled.
 	 */
@@ -99,12 +103,9 @@ class Block_Renderer extends Plugin_Module {
 			return false;
 		}
 
-		// Check explicit attribute.
-		if ( ! empty( $attrs['priorityPlusEnabled'] ) ) {
-			return true;
-		}
-
-		// Check for class name from block variation.
+		// The class name is the single source of truth. The frontend script and
+		// styles only run on `.is-style-priority-plus-navigation`, so checking
+		// anything else here would inject attributes that never take effect.
 		$class_name = $attrs['className'] ?? '';
 		return false !== strpos( $class_name, 'is-style-priority-plus-navigation' );
 	}
