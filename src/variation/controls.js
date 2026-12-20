@@ -198,12 +198,14 @@ const withPriorityPlusControls = createHigherOrderComponent((BlockEdit) => {
 				</div>
 
 				<InspectorControls group="settings">
-					<Notice status="info" isDismissible={false}>
-						{__(
-							'Priority Plus Navigation is not compatible with "Always" overlay menu. The overlay menu is set to "Mobile" to allow Priority+ to work on desktop.',
-							'priority-plus-navigation'
-						)}
-					</Notice>
+					<div className="priority-plus-navigation-inspector-notice">
+						<Notice status="info" isDismissible={false}>
+							{__(
+								'Priority Plus Navigation is not compatible with "Always" overlay menu. The overlay menu is set to "Mobile" to allow Priority+ to work on desktop.',
+								'priority-plus-navigation'
+							)}
+						</Notice>
+					</div>
 				</InspectorControls>
 
 				<InspectorControls group="styles">

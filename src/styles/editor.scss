@@ -367,3 +367,13 @@
 		cursor: not-allowed;
 	}
 }
+
+// Info notice shown in the Settings tab. Bare InspectorControls children get no
+// panel padding, so match the 16px used by core's inspector panels.
+.priority-plus-navigation-inspector-notice {
+	padding: 0 16px 16px;
+
+	.components-notice {
+		margin: 0;
+	}
+}

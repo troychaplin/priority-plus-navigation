@@ -25,6 +25,7 @@ Prefix the change with one of these keywords:
 -   _Changed_: Updated FAQ entry for the "Always" overlay option to reflect the new normalize-to-mobile behaviour
 -   _Fixed_: Editor "More" button preview now renders inside the navigation block, so it inherits the nav's typography and follows the left / center / right / space-between justification together with the menu items; the editor no longer forces items to `flex-start`
 -   _Fixed_: Menus built from a Page List block no longer wrap or squeeze at narrow widths; each page is now treated as its own item, so pages overflow into the More dropdown one at a time
+-   _Fixed_: The "Always" overlay info notice in the block inspector now has the same 16px side padding as core's panels instead of touching the sidebar edges
 -   _Removed_: `addDisableAlwaysOption` HOC that manipulated the DOM to disable the "Always" overlay button; selecting "Always" now normalizes back to "Mobile" via an effect, with an explanatory inspector notice
 
 
