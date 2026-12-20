@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Priority Plus Navigation
  * Plugin URI:        https://github.com/troychaplin/priority-plus-nav-block
- * Description:       A WordPress block plugin that adds Priority+ pattern functionality to core WordPress navigation block. It automatically moves navigation items that don't fit into a responsive "More" dropdown menu as the viewport narrows.
+ * Description:       Keeps your navigation on one line by moving items that don't fit into a "More" dropdown. Includes a variation of the core Navigation block and a standalone Priority Nav Menu block for classic menus.
  * Version:           1.1.0
  * Requires at least: 6.5
  * Requires PHP:      7.4

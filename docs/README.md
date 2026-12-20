@@ -1,73 +1,48 @@
-# Priority Plus Navigation - Documentation
+# Priority Plus Navigation documentation
 
-## What is Priority+?
+Priority Plus Navigation keeps a menu on one line. When items don't fit, the last ones move into a "More" dropdown, and they move back as the screen gets wider.
 
-Priority Plus Navigation is a responsive design pattern that solves a common problem: fitting many navigation items into limited horizontal space without immediately hiding everything behind a hamburger menu.
+The plugin has **two blocks**. Start by picking the right one.
 
-### The Problem
+| If your menu is... | Use | Guide |
+|---|---|---|
+| A block-based menu built with the core **Navigation** block | **Priority Plus Navigation** (a variation of the Navigation block) | [navigation-variation.md](navigation-variation.md) |
+| A classic menu from **Appearance > Menus**, or you're in a hybrid or classic theme | **Priority Nav Menu** (a standalone block) | [priority-nav-menu-block.md](priority-nav-menu-block.md) |
 
-Traditional navigation approaches face challenges:
+There is a side-by-side comparison in the [main README](../README.md#which-block-do-i-need).
 
-- **Fixed navigation**: Items wrap or overflow on smaller screens
-- **Hamburger-only**: Hides all items, reducing discoverability
-- **Mega menus**: Complex and difficult to maintain
+## I want to...
 
-### The Priority+ Solution
+| Goal | Read |
+|---|---|
+| Add the Priority Plus behavior to a Navigation block | [navigation-variation.md](navigation-variation.md) |
+| Show a classic WordPress menu with overflow | [priority-nav-menu-block.md](priority-nav-menu-block.md) |
+| Put the menu in my hybrid theme's header | [Hybrid theme walkthrough](priority-nav-menu-block.md#hybrid-theme-walkthrough) |
+| Change the More button label or turn off mobile collapse | The **Configure it** section of either guide |
+| Change colors, borders, shadows or spacing | [styling.md](styling.md) |
+| Style the dropdown for my whole site | [styling.md: theme.json](styling.md#using-themejson) |
+| Fix something that isn't working | The **Troubleshooting** section of [priority-nav-menu-block.md](priority-nav-menu-block.md#troubleshooting) or [styling.md](styling.md#troubleshooting) |
 
-Priority+ provides a progressive approach:
+## The Priority+ pattern
 
-1. **Wide screens**: All navigation items visible
-2. **Medium screens**: Less important items move to "More" dropdown
-3. **Narrow screens**: Only most important items visible, rest in dropdown
-4. **Very narrow screens**: All items can move to dropdown when needed
-5. **Dynamic**: Automatically adjusts as viewport changes
+Traditional navigation runs into trouble on small screens: items wrap or overflow, a hamburger menu hides everything, and mega menus are hard to maintain. Priority+ is a middle path:
 
-### Benefits
+1. **Wide screens**: all items are visible.
+2. **Medium screens**: the least important items (the ones at the end) move into the More dropdown.
+3. **Narrow screens**: only the most important items stay visible.
+4. **Mobile**: optionally, everything moves into the dropdown.
 
-- **Better discoverability** - Important items always visible when space allows
-- **Graceful degradation** - Progressive disclosure as space decreases
-- **No hamburger needed** - Maintains horizontal navigation on desktop
-- **Mobile friendly** - Works with WordPress hamburger menu on mobile
-- **Mobile collapse** - Optionally collapse all items at the mobile breakpoint
+It adjusts continuously as the window changes size, so important items stay discoverable and nothing breaks the layout.
 
-## Documentation
+## For developers
 
-### For Users
+| Document | What's in it |
+|---|---|
+| [how-it-works.md](how-it-works.md) | The overflow algorithm, width caching, hamburger detection, mobile collapse, accordions, and how Priority Nav Menu differs |
+| [architecture.md](architecture.md) | File map, the PHP classes, JavaScript modules, CSS architecture, design tokens, and data flow for both blocks |
 
-See the main [README.md](../README.md) for:
-- Installation instructions
-- How to use the block
-- Configuration options
-
-### For Theme Builders
-
-See [styling.md](styling.md) for:
-- Complete theme.json styling guide
-- Available CSS custom properties
-- Toggle button border and spacing controls
-- Dropdown menu customization (colors, borders, shadows, separators)
-- Common customization examples
-- Troubleshooting styling issues
-
-### For Developers
-
-See [how-it-works.md](how-it-works.md) for:
-- The Priority+ pattern explained
-- Frontend lifecycle and overflow algorithm
-- Width caching and performance
-- Hamburger mode detection
-- Mobile collapse behavior
-- Accordion pattern for submenus
-
-See [architecture.md](architecture.md) for:
-- Project structure and file map
-- PHP backend (Block_Renderer, CSS_Converter, Enqueues)
-- JavaScript frontend (PriorityNav, DOM builders, event handlers)
-- Editor integration (block variation, inspector controls, live preview)
-- CSS architecture (custom property layers, alias pattern)
-- Design tokens and runtime config
-- Data flow diagrams
+The [planned-updates](../planned-updates/README.md) folder holds the roadmap.
 
 ## Support
 
-For issues, questions, or contributions, please visit the plugin repository.
+For issues, questions or contributions, visit the plugin repository.
