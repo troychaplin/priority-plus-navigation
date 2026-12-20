@@ -4,6 +4,11 @@
     "description": "A responsive navigation block implementing the Priority+ pattern that automatically moves overflow items to a 'More' dropdown.",
     "author": "Troy Chaplin",
     "license": "GPL-2.0-or-later",
+    "packageManager": "pnpm@12.18.0",
+    "engines": {
+        "node": "^22.22.2 || ^24.15.0 || >=26.0.0",
+        "pnpm": ">=12"
+    },
     "main": "build/priority-plus-navigation.js",
     "scripts": {
         "build": "wp-scripts build --experimental-modules --blocks-manifest",

@@ -41,7 +41,7 @@ Key facts already established (verified in prior session):
 - `src/variation/controls.js`: delete the `addDisableAlwaysOption` HOC (the `document.querySelector` inspector DOM-poking) and its `addFilter`. The existing normalize effect (`overlayMenu 'always' → 'mobile'`) + inspector Notice + server-side `is_priority_nav_enabled()` guard already cover the behavior. Migrate `useSetting` → `useSettings` (array signature).
 - `src/variation/components/dropdown-customizer-modal.js`, `panels/menu-items-panel.js`, `panels/menu-styles-panel.js`: `useSetting` → `useSettings`; `__experimentalBorderControl` → stable `BorderControl`; `__experimentalBorderBoxControl` → stable `BorderBoxControl`. ToolsPanel/ToolsPanelItem/SpacingSizesControl/BorderRadiusControl stay experimental (no stable exports in the installed versions) — leave imports as-is, and leave the global `no-unsafe-wp-apis` eslint disable in place (removing it is deferred tooling hygiene, out of scope).
 - readme.txt FAQ line about the greyed-out "Always" option updated to describe the normalize-to-Mobile behavior (rides with this stage since that's when behavior changes).
-- `npm run build` regenerates the tracked `build/` files.
+- `pnpm run build` regenerates the tracked `build/` files.
 
 **Verification:** editor smoke test in the browser on the Studio site (variation inserts; Settings tab shows the Notice; clicking "Always" flips back to Mobile — confirmed via `wp.data` attribute inspection; Styles panels and the dropdown-customizer modal render; zero console errors). This exact walkthrough passed previously.
 
@@ -72,5 +72,5 @@ Finally, update `planned-updates/README.md` with a short "Current staged scope" 
 ## Verification summary
 
 - Stages A/B: ad-hoc parity script + `studio wp eval` render/enqueue assertions + frontend page load in browser.
-- Stage C: `npm run build` + `npm run lint:js` (existing toolchain) + browser editor walkthrough.
+- Stage C: `pnpm run build` + `pnpm run lint:js` (existing toolchain) + browser editor walkthrough.
 - Stage D: spike exercised in the browser on the Studio frontend (toggle, Escape, click-outside, resize), findings written up.

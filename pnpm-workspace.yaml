@@ -1,0 +1,11 @@
+allowBuilds:
+  '@parcel/watcher': true
+  core-js: true
+  core-js-pure: true
+
+# @wordpress/scripts aliases `prettier` to WordPress's fork (wp-prettier), which
+# enforces `( spaced )` parentheses. Under npm's flat hoisting the lint tooling
+# has always resolved plain Prettier, which is what this codebase is formatted
+# with. pnpm resolves peers strictly, so pin it to match.
+overrides:
+  prettier: 3.10.3

@@ -112,21 +112,21 @@ Modern browsers (Chrome, Firefox, Safari, Edge) that support `ResizeObserver`. I
 
 ## Development
 
-Requires Node.js 20+ (see `.nvmrc`), npm and Composer.
+Requires Node.js 22 or later (see `.nvmrc`), [pnpm](https://pnpm.io) 12 or later and Composer. The `packageManager` field in `package.json` pins the pnpm version, so with Corepack or pnpm's version management the right one is used automatically.
 
 ```bash
-npm install
+pnpm install
 composer install
 
-npm run start        # development build with watch
-npm run build        # production build
-npm run lint:js      # lint JavaScript
-npm run lint:css     # lint SCSS
+pnpm start           # development build with watch
+pnpm build           # production build
+pnpm lint:js         # lint JavaScript
+pnpm lint:css        # lint SCSS
 composer lint        # lint PHP (WordPress Coding Standards)
-npm run plugin-zip   # create a distributable zip
+pnpm plugin-zip      # create a distributable zip
 ```
 
-The `build/` and `vendor/` folders are committed. After adding a PHP class, run `composer dump-autoload` and commit the regenerated files. For the file map and how the pieces fit together, see [docs/architecture.md](docs/architecture.md).
+Commit `pnpm-lock.yaml` with any dependency change. The `build/` and `vendor/` folders are committed. After adding a PHP class, run `composer dump-autoload` and commit the regenerated files. For the file map and how the pieces fit together, see [docs/architecture.md](docs/architecture.md).
 
 ## Changelog
 
