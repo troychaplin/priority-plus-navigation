@@ -1,19 +1,28 @@
 # Styling Priority Plus Navigation
 
-This guide explains how to customize the appearance of the Priority Plus Navigation dropdown menu and toggle button.
+This guide covers how to style both blocks in the plugin:
 
-## Overview
+- **Priority Plus Navigation**: the variation of the core Navigation block ([guide](navigation-variation.md))
+- **Priority Nav Menu**: the standalone block for classic menus ([guide](priority-nav-menu-block.md))
 
-The Priority Plus Navigation plugin provides two ways to customize styling:
+Not sure which one you have? See [Which block do I need?](../README.md#which-block-do-i-need).
 
-1. **Block Inspector Controls (Recommended)** - Use the sidebar panels for per-block customization with live preview
-2. **Theme.json** - Set site-wide defaults that apply to all Priority Plus Navigation blocks
+## Which styling tools work on which block
 
-Block-level customizations always take priority over theme.json defaults.
+| Tool | Variation | Priority Nav Menu | Use it for |
+|---|---|---|---|
+| **Block inspector controls** | Yes | Colors, typography and spacing only | Per-block changes |
+| **theme.json** (`priorityPlusNavigation.dropdown`) | Yes | Yes | The dropdown look, site-wide, for both blocks together |
+| **CSS variables** (`--priority-plus-navigation--*`) | Yes (set by the inspector) | Yes | The More button |
+| **Custom CSS** | Yes | Yes | Anything else |
 
-## Using Block Inspector Controls
+The dropdown looks the same in both blocks and reads the same `theme.json` settings, so one configuration styles every Priority Plus block on your site.
 
-The easiest way to customize your navigation is through the block inspector sidebar.
+For the variation, block settings always take priority over `theme.json`. Priority Nav Menu has no per-block dropdown controls, so `theme.json` is where you set its dropdown.
+
+## Using Block Inspector Controls (variation only)
+
+For the Priority Plus Navigation variation, the easiest way to customize your navigation is through the block inspector sidebar. Priority Nav Menu has no equivalent controls yet; see [Priority Nav Menu block](#priority-nav-menu-block) below.
 
 ### Toggle Button Controls
 
@@ -199,9 +208,9 @@ body {
 }
 ```
 
-#### Layer 3: Block-level Overrides (inline styles)
+#### Layer 3: Block-level Overrides (inline styles, variation only)
 
-When you customize via the block inspector, values are set as inline styles on the `<nav>` element, which has the highest specificity.
+When you customize the Priority Plus Navigation variation via the block inspector, values are set as inline styles on the `<nav>` element, which has the highest specificity. Priority Nav Menu has no per-block dropdown overrides, so it uses layers 1 and 2.
 
 ### Short Aliases
 
@@ -220,7 +229,107 @@ These aliases are defined once in `_variables.scss` and included in both the fro
 
 1. **Plugin Defaults** (`:root` selector in plugin CSS)
 2. **Theme.json** (`body` selector from WordPress)
-3. **Block Inspector** (inline styles on the `<nav>` element — highest priority)
+3. **Block Inspector** (variation only: inline styles on the `<nav>` element, highest priority)
+
+## Priority Nav Menu block
+
+Dropdown styling works exactly as described above: set `priorityPlusNavigation.dropdown` in `theme.json` and it applies to this block too. The desktop submenu panels (the ones that open under a top-level item in the row) use the same settings, so they match the More dropdown.
+
+What this block adds is the menu row and the More button. These have no inspector controls yet, so you style them with CSS.
+
+### Block settings that already work
+
+Text and background color, typography (font family, size, weight, style, letter spacing, line height, text case) and spacing (margin and padding) from the block's **Styles** tab, plus justification from the toolbar. Typography and color on the block cascade to the row, the submenus and the More button.
+
+### Spacing between items
+
+Set the gap between items with CSS `gap` on the block:
+
+```css
+.site-header .wp-block-priority-plus-navigation-priority-nav-menu {
+	gap: 2rem;
+}
+```
+
+The block uses WordPress's flex layout, so without a rule of your own the gap comes from WordPress's flex layout default (`0.5em`). The block's **Block spacing** setting only takes effect when your theme enables `spacing.blockGap` in `theme.json`. In a hybrid theme without one, WordPress ignores it (tested), so use CSS.
+
+### The More button: CSS variables
+
+Set these on the block to restyle the More button:
+
+| Variable | Default |
+|---|---|
+| `--priority-plus-navigation--background` | `transparent` |
+| `--priority-plus-navigation--background-hover` | `transparent` |
+| `--priority-plus-navigation--color` | `inherit` |
+| `--priority-plus-navigation--color-hover` | `inherit` |
+| `--priority-plus-navigation--border-color` | `transparent` |
+| `--priority-plus-navigation--border-style` | `solid` |
+| `--priority-plus-navigation--border-width` | `0` |
+| `--priority-plus-navigation--border-radius` | `0` |
+| `--priority-plus-navigation--font-family` | `inherit` |
+| `--priority-plus-navigation--font-size` | `inherit` |
+| `--priority-plus-navigation--font-weight` | `inherit` |
+| `--priority-plus-navigation--font-style` | `inherit` |
+| `--priority-plus-navigation--padding` | `0` |
+
+The block sets these defaults on its own root element, so set your values **on the block's root with a selector at least as specific**. Setting them on `:root` or a parent element will not work.
+
+```css
+.site-header .wp-block-priority-plus-navigation-priority-nav-menu {
+	--priority-plus-navigation--padding: 0.5rem 1rem;
+	--priority-plus-navigation--background: #1a1a1a;
+	--priority-plus-navigation--color: #fff;
+	--priority-plus-navigation--background-hover: #333;
+	--priority-plus-navigation--border-radius: 4px;
+}
+```
+
+### Menu row and submenu classes
+
+Every part of the menu has a class you can target. All start with `priority-plus-navigation-menu`.
+
+| Class | Element |
+|---|---|
+| `.wp-block-priority-plus-navigation-priority-nav-menu` | The block root |
+| `.priority-plus-navigation-menu__item` | A top-level item |
+| `.priority-plus-navigation-menu__link` | A top-level link or button |
+| `.priority-plus-navigation-menu__link--parent` | A top-level item that opens a submenu |
+| `.priority-plus-navigation-menu__arrow` | The chevron (`.is-open` when expanded) |
+| `.priority-plus-navigation-menu__submenu` | A submenu panel |
+| `.priority-plus-navigation-menu__submenu--nested` | A level 2 or 3 list inside a panel |
+| `.priority-plus-navigation-menu__submenu-item` / `__submenu-link` | A row and its link in a panel |
+| `.priority-plus-navigation-menu__submenu-expand` | The button that opens a nested level |
+
+WordPress's own menu classes (such as `current-menu-item` and `menu-item-has-children`) are also on the list items. The current page is underlined by default.
+
+The More button and dropdown use the same classes as the variation (`.priority-plus-navigation-more-button`, `.priority-plus-navigation-dropdown`).
+
+### Examples
+
+Make the row uppercase with a wider gap and a bold current page:
+
+```css
+.site-header .wp-block-priority-plus-navigation-priority-nav-menu {
+	gap: 2.5rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.site-header .priority-plus-navigation-menu__item.current-menu-item > .priority-plus-navigation-menu__link {
+	font-weight: 700;
+	text-decoration: none;
+}
+```
+
+Remove the underline on hover:
+
+```css
+.priority-plus-navigation-menu__link:hover,
+.priority-plus-navigation-menu__link:focus-visible {
+	text-decoration: none;
+}
+```
 
 ## Common Customizations
 
@@ -328,24 +437,27 @@ You can reference WordPress color and spacing presets in theme.json:
 
 ## Advanced: Custom CSS
 
-If you need even more control, you can write custom CSS targeting the dropdown elements:
+For anything the settings above don't cover, write CSS that targets the dropdown.
+
+**Variation**
 
 ```css
-/* In your theme's style.css or custom CSS */
 .is-style-priority-plus-navigation .priority-plus-navigation-dropdown {
-  /* Your custom styles here */
   backdrop-filter: blur(10px);
   margin-top: 0.5rem;
 }
+```
 
-.is-style-priority-plus-navigation .priority-plus-navigation-dropdown li a {
-  /* Custom item styles */
-  font-weight: 500;
-  letter-spacing: 0.025em;
+**Priority Nav Menu**
+
+```css
+.wp-block-priority-plus-navigation-priority-nav-menu .priority-plus-navigation-dropdown {
+  backdrop-filter: blur(10px);
+  margin-top: 0.5rem;
 }
 ```
 
-**Note:** Custom CSS has the highest priority and will override both plugin defaults and theme.json values.
+Custom CSS has the highest priority and overrides both plugin defaults and `theme.json` values. Keep selectors at least as specific as the plugin's.
 
 ## Troubleshooting
 
@@ -364,9 +476,13 @@ WordPress generates theme.json CSS with the `body` selector. Make sure:
 - Property names match exactly (e.g., `backgroundColor`, not `background-color`)
 - Theme.json version is set to `3`
 
+### My More button variables don't work on Priority Nav Menu
+
+The block sets the `--priority-plus-navigation--*` variables on its own root, so setting them on `:root`, `body` or a wrapper has no effect. Target the block root itself (`.wp-block-priority-plus-navigation-priority-nav-menu`) with a selector at least as specific, for example `.site-header .wp-block-priority-plus-navigation-priority-nav-menu`.
+
 ### Need to reset to defaults
 
-Simply remove the `priorityPlusNavigation` section from your theme.json, or delete specific properties you want to reset. In the block inspector, use the "Reset to Defaults" button in the dropdown customizer modal.
+Remove the `priorityPlusNavigation` section from your theme.json, or delete the properties you want to reset. For the variation, you can also use the "Reset to Defaults" button in the dropdown customizer modal. For Priority Nav Menu, remove your CSS overrides.
 
 ## Browser Compatibility
 

@@ -56,8 +56,9 @@
 	--ppn-dropdown-indent: var(--wp--custom--priority-plus-navigation--dropdown--multi-level-indent);
 }
 
-// More button styles (controlled via block attributes, not theme.json)
-.is-style-priority-plus-navigation {
+// More button defaults (controlled via block attributes, not theme.json).
+// Shared by the core/navigation variation and the Priority Nav Menu block.
+@mixin more-button-vars {
 	--priority-plus-navigation--background: transparent;
 	--priority-plus-navigation--background-hover: transparent;
 	--priority-plus-navigation--color: inherit;
@@ -71,4 +72,8 @@
 	--priority-plus-navigation--font-weight: inherit;
 	--priority-plus-navigation--font-style: inherit;
 	--priority-plus-navigation--padding: 0;
+}
+
+.is-style-priority-plus-navigation {
+	@include more-button-vars;
 }

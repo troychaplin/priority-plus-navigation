@@ -62,6 +62,9 @@ return array(
     'PriorityPlusNavigation\\Block_Renderer' => $baseDir . '/classes/class-block-renderer.php',
     'PriorityPlusNavigation\\CSS_Converter' => $baseDir . '/classes/class-css-converter.php',
     'PriorityPlusNavigation\\Enqueues' => $baseDir . '/classes/class-enqueues.php',
+    'PriorityPlusNavigation\\Menu_Block' => $baseDir . '/classes/class-menu-block.php',
+    'PriorityPlusNavigation\\Menu_Renderer' => $baseDir . '/classes/class-menu-renderer.php',
     'PriorityPlusNavigation\\Plugin_Module' => $baseDir . '/classes/class-plugin-module.php',
     'PriorityPlusNavigation\\Plugin_Paths' => $baseDir . '/classes/class-plugin-paths.php',
+    'PriorityPlusNavigation\\Priority_Menu_Walker' => $baseDir . '/classes/class-priority-menu-walker.php',
 );

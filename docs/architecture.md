@@ -10,6 +10,9 @@ priority-plus-navigation/
 |   +-- class-block-renderer.php      # Filters block output, injects data attributes & styles
 |   +-- class-css-converter.php       # Converts attribute values to CSS custom properties
 |   +-- class-enqueues.php            # Manages script/style enqueueing
+|   +-- class-menu-block.php          # Registers the Priority Nav Menu block
+|   +-- class-menu-renderer.php       # Server render for the Priority Nav Menu block
+|   +-- class-priority-menu-walker.php # Walker_Nav_Menu that emits the block's three menu variants
 |   +-- class-plugin-module.php       # Abstract base class for modules
 |   +-- class-plugin-paths.php        # Resolves file paths, URLs, and asset metadata
 +-- src/                              # JavaScript/SCSS source
@@ -30,8 +33,17 @@ priority-plus-navigation/
 |   +-- utils/
 |   |   +-- dom-utils.js              # DOM measurement and visibility helpers
 |   |   +-- html-utils.js             # HTML escaping
+|   +-- blocks/
+|   |   +-- priority-nav-menu/        # Standalone block for classic menus (built to build/blocks/)
+|   |       +-- block.json            # Metadata, attributes, supports
+|   |       +-- index.js / edit.js    # Editor registration, inspector, preview
+|   |       +-- utils.js              # buildMenuTree(): REST items -> nested tree
+|   |       +-- view.js               # Interactivity API store (script module)
+|   |       +-- render.php            # Thin wrapper around Menu_Renderer
+|   |       +-- style.scss            # Row, submenu and overflow layout
 |   +-- styles/
-|   |   +-- _variables.scss           # CSS custom property defaults and shared mixin
+|   |   +-- _variables.scss           # CSS custom property defaults and shared mixins
+|   |   +-- _more-dropdown.scss       # More button and dropdown mixins shared by both blocks
 |   |   +-- style.scss                # Frontend styles
 |   |   +-- editor.scss               # Editor styles
 |   +-- variation/
@@ -52,7 +64,7 @@ priority-plus-navigation/
 +-- assets/                           # Plugin icons and images
 +-- priority-plus-navigation.php      # Main plugin file (entry point)
 +-- package.json                      # Node dependencies and scripts
-+-- webpack.config.js                 # Build configuration
++-- webpack.config.js                 # Build configuration (script + module configs)
 +-- composer.json                     # PHP dependencies (autoloading)
 ```
 
@@ -98,6 +110,18 @@ Manages asset registration:
 
 - Editor assets enqueued on `enqueue_block_editor_assets` hook (always loaded)
 - Frontend assets enqueued on-demand via callback from `Block_Renderer` (only when a Priority+ block is on the page)
+
+### Priority Nav Menu block
+
+A second, independent entry point. `Menu_Block` (a `Plugin_Module`) registers the block from `build/blocks/priority-nav-menu` on `init`. `Menu_Renderer::render()` calls `wp_nav_menu()` three times with `Priority_Menu_Walker`:
+
+| Variant | Contents | Purpose |
+|---|---|---|
+| `measure` | Top-level items only, `inert`, `visibility: hidden` | Measured by `view.js` to find item widths |
+| `main` | Full menu (3 levels), submenus open on click | The visible row; overflowed items get `hidden` |
+| `browse` | Full menu using the `priority-plus-navigation-dropdown` / `-accordion-*` classes | The More dropdown; only overflowed items are shown |
+
+The Interactivity store (`priority-plus-navigation/priority-nav-menu`) holds `visibleCount`. `view.js` only measures and writes that number; every show/hide is a `data-wp-bind` / `data-wp-class` directive, and `Menu_Renderer::register_state()` mirrors the derived state getters so the server render matches the first client render. The `browse` variant uses the same class names as the variation's dropdown, so both blocks share the styles in `_more-dropdown.scss` and the `--wp--custom--priority-plus-navigation--dropdown--*` tokens. This block does not use the `PriorityNav` class.
 
 ## JavaScript Frontend
 
