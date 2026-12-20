@@ -41,5 +41,5 @@
 
 - [ ] readme.txt carries `Requires at least`, `Requires PHP`, accurate `Tested up to`, and the corrected default-label copy.
 - [ ] Plugin header and readme.txt agree.
-- [ ] `npm run build && npm run lint:js && npm run lint:css && composer phpcs` pass on @wordpress/scripts 32.x.
+- [ ] `pnpm run build && pnpm run lint:js && pnpm run lint:css && composer phpcs` pass on @wordpress/scripts 32.x.
 - [ ] v2.0 readme includes the 1.x support-policy paragraph.

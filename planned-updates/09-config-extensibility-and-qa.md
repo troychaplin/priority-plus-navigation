@@ -66,5 +66,5 @@ Land order within v1.2: Part B first → doc 02 (uses the snapshot suite) → ev
 
 - [ ] `gap` measured at runtime; `mobileBreakpoint` attribute + control; icon and context filters documented in `docs/`.
 - [ ] `priorityPlus*` attributes registered server-side with defaults from generated tokens.
-- [ ] `npm test` (or `composer test` + `npm run test:e2e`) runs the full suite locally and in CI.
+- [ ] `pnpm test` (or `composer test` + `pnpm run test:e2e`) runs the full suite locally and in CI.
 - [ ] CI is red if generated tokens are stale, lint fails, or any snapshot/e2e scenario regresses.

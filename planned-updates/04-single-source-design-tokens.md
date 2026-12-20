@@ -27,7 +27,7 @@ src/tokens.json  ──┬──> src/tokens.js            (thin re-export: impo
 ```
 
 - **JS**: webpack imports JSON natively — `tokens.js` becomes `import tokens from './tokens.json'; export default tokens;` (or consumers import the JSON directly and `tokens.js` is deleted).
-- **PHP**: a small Node script (invoked from the `build`/`start` npm scripts, alongside the existing webpack run) emits `build/tokens.php` as a returned array. `Block_Renderer` and `CSS_Converter` `include` it once (memoized in `Plugin_Paths` or a static) and read defaults from it instead of inline literals. Keep the generated file out of git but **in the plugin zip** (`npm run plugin-zip` already ships `build/`).
+- **PHP**: a small Node script (invoked from the `build`/`start` package scripts, alongside the existing webpack run) emits `build/tokens.php` as a returned array. `Block_Renderer` and `CSS_Converter` `include` it once (memoized in `Plugin_Paths` or a static) and read defaults from it instead of inline literals. Keep the generated file out of git but **in the plugin zip** (`pnpm run plugin-zip` already ships `build/`).
 - **SCSS**: the same script emits `_tokens.scss` (custom-property declarations or an SCSS map) that `_variables.scss` imports; hand-written fallback blocks are deleted.
 - Token shape stays what `tokens.js` already defines (`toggle`, `dropdown.item`, `dropdown.submenu` groups) — this is a plumbing change, not a redesign.
 
