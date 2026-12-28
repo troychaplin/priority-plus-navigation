@@ -3,7 +3,7 @@
  * Plugin Name:       Priority Plus Navigation
  * Plugin URI:        https://github.com/troychaplin/priority-plus-nav-block
  * Description:       Keeps your navigation on one line by moving items that don't fit into a "More" dropdown. Includes a variation of the core Navigation block and a standalone Priority Nav Menu block for classic menus.
- * Version:           2.0.0
+ * Version:           2.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Troy Chaplin
@@ -18,8 +18,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-// Include our bundled autoload if not loaded globally.
-if ( ! class_exists( PriorityPlusNavigation\Plugin_Paths::class ) && file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
+// Always include our bundled autoload when present. A site-level Composer
+// autoloader may also know about this plugin, but its classmap can be stale
+// (e.g. after the plugin is updated from wp-admin), so we cannot rely on it.
+if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 	require_once __DIR__ . '/vendor/autoload.php';
 }
 

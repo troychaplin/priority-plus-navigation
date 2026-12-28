@@ -16,6 +16,10 @@ Prefix the change with one of these keywords:
 
 ## [Unreleased]
 
+## [2.0.1]
+
+-   _Fixed_: Fatal error `Class "PriorityPlusNavigation\Menu_Block" not found` after updating to 2.0.0 on sites where another Composer autoloader (for example a project-level `vendor/autoload.php`) already knew about the plugin. The bundled autoloader was skipped whenever `Plugin_Paths` was already defined, so an out-of-date classmap from 1.x that lacked the new 2.0 classes was used instead. The plugin now always loads its bundled `vendor/autoload.php` when present
+
 ## [2.0.0]
 
 -   _Changed_: Switched the package manager from npm to pnpm (pinned with the `packageManager` field). `package-lock.json` is replaced by `pnpm-lock.yaml`, the CI build installs with `pnpm install --frozen-lockfile`, and Node.js 22+ is now required to match the upgraded `@wordpress/scripts` toolchain
